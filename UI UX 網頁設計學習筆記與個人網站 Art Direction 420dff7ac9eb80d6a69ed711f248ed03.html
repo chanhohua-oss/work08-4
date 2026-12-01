@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>UI/UX 網頁設計學習筆記與個人網站 Art Direction</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="420dff7a-c9eb-80d6-a69e-d711f248ed03" class="page sans"><header><h1 class="page-title" dir="auto"><strong>UI/UX 網頁設計學習筆記與個人網站 Art Direction</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><blockquote id="420dff7a-c9eb-80db-8431-f7cb0a7e0631" class="" dir="auto">課程主題：視覺傳達設計中的 UI（User Interface）與 UX（User Experience）<p id="420dff7a-c9eb-80ef-b5de-c696a63408b1" class="" dir="auto">設計目標：打造一個具有個人風格與獨特審美的個人介紹網站。</p></blockquote><hr id="420dff7a-c9eb-8034-82c5-c8564ddfa397" dir="auto"/><h1 id="420dff7a-c9eb-80dd-ba13-ff185a474233" class="" dir="auto">一、UI/UX 基礎概念</h1><h2 id="420dff7a-c9eb-8007-a1a0-ebb882aed02c" class="" dir="auto">1. UI 是什麼？</h2><p id="420dff7a-c9eb-8053-82aa-cf742aac6402" class="" dir="auto">UI（User Interface，使用者介面）指使用者實際看見、接觸及操作的介面。</p><p id="420dff7a-c9eb-8090-bdc6-d91415d9af31" class="" dir="auto">包含：</p><ul id="420dff7a-c9eb-8032-a6d9-e5a9733ed8b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站背景色彩</li></ul><ul id="420dff7a-c9eb-806c-8ba7-d6a5320a3c27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題與內文字體</li></ul><ul id="420dff7a-c9eb-8029-8f12-e5f4bad16266" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列</li></ul><ul id="420dff7a-c9eb-805a-a9fb-ea91d5e5ddce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕</li></ul><ul id="420dff7a-c9eb-8025-b1ef-cfb32755fcaf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片與圖示</li></ul><ul id="420dff7a-c9eb-80a6-9ecc-ed94affef79a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面配置</li></ul><p id="420dff7a-c9eb-804b-9eba-c0cf0e245e42" class="" dir="auto">UI 的核心是讓介面具有視覺吸引力，同時讓使用者知道如何操作。</p><h2 id="420dff7a-c9eb-80ed-b8c6-fe812eb1840f" class="" dir="auto">2. UX 是什麼？</h2><p id="420dff7a-c9eb-801e-83cb-e61d6e96569c" class="" dir="auto">UX（User Experience，使用者體驗）指使用者在使用網站的整個過程中所產生的感受與體驗。</p><p id="420dff7a-c9eb-802e-b55a-cfb32b21bdbc" class="" dir="auto">例如：</p><ul id="420dff7a-c9eb-80aa-a6c7-d445c08e90c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否能快速理解網站內容？</li></ul><ul id="420dff7a-c9eb-8094-9801-f49aa2777bbe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否容易找到需要的資訊？</li></ul><ul id="420dff7a-c9eb-80ac-9e5c-f8d118c7e318" class="bulleted-list" dir="auto"><li style="list-style-type:disc">操作是否直覺？</li></ul><ul id="420dff7a-c9eb-803d-ae11-f54306e0a1df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">瀏覽過程是否流暢？</li></ul><ul id="420dff7a-c9eb-80c3-b530-eaa673dedc59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同裝置上是否都有良好的使用體驗？</li></ul><p id="420dff7a-c9eb-8028-9396-d4984fceeef7" class="" dir="auto">UX 的核心是讓使用者能夠有效率、順利地完成自己的目的。</p><h2 id="420dff7a-c9eb-809b-87eb-fc0a904c5c8a" class="" dir="auto">3. UI 與 UX 的關係</h2><table id="420dff7a-c9eb-80de-b690-ede28e70e148" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-8063-b857-eb1c10d3865a" dir="ltr"><th id="SvLU" class="simple-table-header-color simple-table-header">UI</th><th id="SJ;z" class="simple-table-header-color simple-table-header">UX</th></tr></thead><tbody><tr id="420dff7a-c9eb-8068-aa2f-cd757d7cf448" dir="ltr"><td id="SvLU" class="">使用者看見的介面</td><td id="SJ;z" class="">使用者經歷的體驗</td></tr><tr id="420dff7a-c9eb-809a-9051-e9e142052b40" dir="ltr"><td id="SvLU" class="">著重視覺與操作介面</td><td id="SJ;z" class="">著重需求與使用過程</td></tr><tr id="420dff7a-c9eb-807f-9c09-e3e0ece13e04" dir="ltr"><td id="SvLU" class="">色彩、字體、按鈕、圖片</td><td id="SJ;z" class="">資訊架構、操作流程、易用性</td></tr><tr id="420dff7a-c9eb-80f0-a547-ef4da7bdb925" dir="ltr"><td id="SvLU" class="">讓介面清楚且具有吸引力</td><td id="SJ;z" class="">讓使用過程順暢且容易理解</td></tr></tbody></table><p id="420dff7a-c9eb-80d1-a381-eb921192d671" class="" dir="auto">兩者必須相互配合。</p><p id="420dff7a-c9eb-8014-a57f-c4638b9b76f5" class="" dir="auto">例如，一個網站可能具有漂亮的配色與排版，但如果使用者找不到作品集入口，仍然不是良好的使用體驗。</p><p id="420dff7a-c9eb-80e5-a24c-cf6ba134445e" class="" dir="auto"><strong>核心觀念：UI 是使用者接觸到的介面，UX 是使用者經歷的整體體驗。</strong></p><hr id="420dff7a-c9eb-80c2-9694-d61e029c9873" dir="auto"/><h1 id="420dff7a-c9eb-80e5-bde6-fb24725b91f4" class="" dir="auto">二、UI/UX 在視覺傳達設計中的學習重點</h1><h2 id="420dff7a-c9eb-8091-9b25-e90ab8f4a789" class="" dir="auto">1. 資訊架構 Information Architecture</h2><p id="420dff7a-c9eb-8038-8e83-d93f01d76459" class="" dir="auto">思考資訊應該如何分類與排列，讓使用者容易理解。</p><p id="420dff7a-c9eb-809e-b4ba-c19550b93c0e" class="" dir="auto">例如：</p><ul id="420dff7a-c9eb-80de-8799-fcac80ada9a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Home</li></ul><ul id="420dff7a-c9eb-8096-aa38-d15dd133dcff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">About Me</li></ul><ul id="420dff7a-c9eb-8055-b3a0-eae9dbeb440e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education</li></ul><ul id="420dff7a-c9eb-8076-b459-f922f9256877" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Portfolio</li></ul><ul id="420dff7a-c9eb-8094-a28d-cb289a94b850" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contact</li></ul><h2 id="420dff7a-c9eb-8042-8dd6-cc14e7bf260c" class="" dir="auto">2. 版面與網格系統 Layout &amp; Grid System</h2><p id="420dff7a-c9eb-8012-bd86-c642e57c2a4f" class="" dir="auto">安排文字、圖片、留白與區塊，建立視覺秩序。</p><h2 id="420dff7a-c9eb-80b4-8453-f80307e8f348" class="" dir="auto">3. 視覺一致性 Visual Consistency</h2><p id="420dff7a-c9eb-80cb-89d4-df495ca071d2" class="" dir="auto">建立統一的色彩、字體、按鈕、圖示與視覺風格。</p><h2 id="420dff7a-c9eb-805a-accf-c42337d3a5ef" class="" dir="auto">4. 響應式設計 Responsive Design</h2><p id="420dff7a-c9eb-8098-9ac8-fe2fd7d86a9d" class="" dir="auto">讓網站在電腦、平板與手機上都能正常閱讀與操作。</p><h2 id="420dff7a-c9eb-80f4-8fb8-d8fa1389491f" class="" dir="auto">5. 使用者測試 Usability Testing</h2><p id="420dff7a-c9eb-8065-b3c5-f9631c2f47fb" class="" dir="auto">透過實際使用者測試，觀察網站是否容易理解與操作，而不是只依靠設計者自己的感受判斷。</p><h3 id="420dff7a-c9eb-80f9-8a45-f452ae2fe93c" class="" dir="auto">設計流程</h3><p id="420dff7a-c9eb-80fa-ae3f-db4c894ee863" class="" dir="auto">整理資訊 → 規劃版面 → 建立視覺風格 → 製作不同裝置版本 → 測試使用體驗。</p><hr id="420dff7a-c9eb-80dd-8823-e282ce1d5614" dir="auto"/><h1 id="420dff7a-c9eb-801f-b5e7-f9373b125771" class="" dir="auto">三、視覺元素如何影響 UX？</h1><h2 id="420dff7a-c9eb-807e-b040-e0ff7aa3855c" class="" dir="auto">1. 色彩 Color</h2><p id="420dff7a-c9eb-80a6-966e-fcf6fb08df23" class="" dir="auto">色彩不只是美感，也會影響情緒、資訊辨識與視覺焦點。</p><ul id="420dff7a-c9eb-8043-a81e-eb7087d46bee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米色、棕色：溫暖、自然、沉穩。</li></ul><ul id="420dff7a-c9eb-80a4-8007-f19320d65fcc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍色、白色：理性、專業、清楚。</li></ul><ul id="420dff7a-c9eb-80cc-bb51-e5f7688b4838" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉色、低彩度色系：柔和、親切。</li></ul><ul id="420dff7a-c9eb-80ea-bd81-e926bda3c7c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色、白色：簡潔、對比強烈。</li></ul><p id="420dff7a-c9eb-8006-a211-f8abd016ed4b" class="" dir="auto">色彩也具有功能性：</p><ul id="420dff7a-c9eb-80a6-9bce-f2181569774b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重要按鈕使用醒目顏色。</li></ul><ul id="420dff7a-c9eb-800f-ab97-c71bac03f769" class="bulleted-list" dir="auto"><li style="list-style-type:disc">警示訊息使用容易辨識的顏色。</li></ul><ul id="420dff7a-c9eb-8070-85e3-ee9984a4f49f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景與文字保持足夠對比。</li></ul><h2 id="420dff7a-c9eb-80e6-b594-cf2341fd79b0" class="" dir="auto">2. 字體 Typography</h2><p id="420dff7a-c9eb-8036-acbf-cc4e44b85190" class="" dir="auto">字體會影響閱讀體驗與網站個性。</p><ul id="420dff7a-c9eb-80c7-a996-ffb1976b75c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">無襯線字體：現代、簡潔、清晰。</li></ul><ul id="420dff7a-c9eb-8073-a92a-c24d202cd246" class="bulleted-list" dir="auto"><li style="list-style-type:disc">襯線字體：典雅、編輯感、文藝。</li></ul><p id="420dff7a-c9eb-80f1-9d90-f434d6298c75" class="" dir="auto">設計重點：</p><ul id="420dff7a-c9eb-80b3-a841-ef147401fc7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題與內文建立不同字級。</li></ul><ul id="420dff7a-c9eb-8026-b69b-d23f7ffa6a3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免使用太多種字體。</li></ul><ul id="420dff7a-c9eb-8091-91ef-dcf07fa29fdc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意字距與行距。</li></ul><ul id="420dff7a-c9eb-8049-a8bf-e403bbbaced2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確保文字具有可讀性。</li></ul><ul id="420dff7a-c9eb-80bd-a2a7-f99391165925" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中英文混排時注意搭配。</li></ul><h2 id="420dff7a-c9eb-805e-b561-e375573bbd2b" class="" dir="auto">3. 版面配置 Layout</h2><p id="420dff7a-c9eb-8036-bf87-f9df8a8a670b" class="" dir="auto">版面影響使用者瀏覽資訊的方式。</p><p id="420dff7a-c9eb-8026-a688-efc9adfc06d1" class="" dir="auto">良好的版面應具有：</p><ul id="420dff7a-c9eb-8062-9229-c60a906354e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清楚的區塊劃分。</li></ul><ul id="420dff7a-c9eb-80d0-a812-ea433fe09550" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適當的留白。</li></ul><ul id="420dff7a-c9eb-8030-806b-d0e663a19d41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一致的對齊方式。</li></ul><ul id="420dff7a-c9eb-807f-bd92-f05bdefcfd8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">合理的閱讀順序。</li></ul><p id="420dff7a-c9eb-800d-90dd-c8c9e7065856" class="" dir="auto"><strong>留白不是浪費空間，而是幫助資訊被理解。</strong></p><h2 id="420dff7a-c9eb-80d5-9f68-ced2fdc39246" class="" dir="auto">4. 圖像 Image</h2><p id="420dff7a-c9eb-80f8-9fe7-db4eb74ca566" class="" dir="auto">圖像可以縮短資訊理解時間，也能建立網站的個性。</p><p id="420dff7a-c9eb-80ac-929b-d84ac6219aba" class="" dir="auto">常見類型：</p><ul id="420dff7a-c9eb-803c-9fb1-c7b19a45eb01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人照片：建立個人形象。</li></ul><ul id="420dff7a-c9eb-80cb-8204-df0c86eafa12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品圖片：呈現設計能力。</li></ul><ul id="420dff7a-c9eb-806a-907a-e16c91ff9013" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖示：協助理解功能。</li></ul><ul id="420dff7a-c9eb-803f-9f63-d304c61eebbe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝飾圖像：建立視覺氛圍。</li></ul><p id="420dff7a-c9eb-80c4-8d7e-cdc1008ef1f3" class="" dir="auto">圖片不應只是裝飾，必須思考它是否有助於資訊傳達。</p><h2 id="420dff7a-c9eb-806a-86ba-cf422140905b" class="" dir="auto">5. 資訊層級 Visual Hierarchy</h2><p id="420dff7a-c9eb-8010-8f07-d393f772c57c" class="" dir="auto">透過字體大小、粗細、色彩、位置與對比，讓使用者理解資訊的重要程度。</p><p id="420dff7a-c9eb-80a8-9b5e-ff3fec8424cc" class="" dir="auto">例如：</p><table id="420dff7a-c9eb-806e-89cd-de9769a9e33a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-8033-aafc-d3ad0d38f38f" dir="ltr"><th id="DM\?" class="simple-table-header-color simple-table-header">層級</th><th id="s\ek" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="420dff7a-c9eb-8061-807d-eb21f1aacbde" dir="ltr"><td id="DM\?" class="">第一層</td><td id="s\ek" class="">姓名、主要標題</td></tr><tr id="420dff7a-c9eb-8085-b0d1-f5dbe8881554" dir="ltr"><td id="DM\?" class="">第二層</td><td id="s\ek" class="">自我介紹、作品入口</td></tr><tr id="420dff7a-c9eb-8084-87f7-d0f2f9cd1260" dir="ltr"><td id="DM\?" class="">第三層</td><td id="s\ek" class="">補充說明、聯絡資訊</td></tr></tbody></table><p id="420dff7a-c9eb-8038-b38d-ce29ac36ebfd" class="" dir="auto">理想的閱讀順序：</p><p id="420dff7a-c9eb-8034-a16c-e01211b0887d" class="" dir="auto">認識網站主人 → 了解個人特色 → 瀏覽作品 → 進一步聯絡。</p><hr id="420dff7a-c9eb-80a0-a710-c0b9798b3def" dir="auto"/><h1 id="420dff7a-c9eb-805f-b691-d273e7680351" class="" dir="auto">四、平面視覺設計如何應用於網頁？</h1><p id="420dff7a-c9eb-80e8-ba77-f651c6b5a460" class="" dir="auto">平面設計與網頁設計並不是完全不同的領域，而是將原本的視覺設計能力延伸至具有互動性與功能性的媒介。</p><table id="420dff7a-c9eb-80d3-9aad-cc1e549b5e95" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-8029-93a1-e2215ddb114b" dir="ltr"><th id="XeMS" class="simple-table-header-color simple-table-header">平面設計能力</th><th id="MwPD" class="simple-table-header-color simple-table-header">網頁設計應用</th></tr></thead><tbody><tr id="420dff7a-c9eb-8007-bb8a-e62a122c53ff" dir="ltr"><td id="XeMS" class="">色彩計畫</td><td id="MwPD" class="">網站配色與功能色</td></tr><tr id="420dff7a-c9eb-8054-bab0-dd416da3dd48" dir="ltr"><td id="XeMS" class="">字體設計</td><td id="MwPD" class="">標題、內文、導覽文字</td></tr><tr id="420dff7a-c9eb-80c5-bb25-da470bb70b3e" dir="ltr"><td id="XeMS" class="">版面構成</td><td id="MwPD" class="">網頁區塊與網格系統</td></tr><tr id="420dff7a-c9eb-8098-983e-e152a81aa925" dir="ltr"><td id="XeMS" class="">圖像編排</td><td id="MwPD" class="">個人照片、作品展示</td></tr><tr id="420dff7a-c9eb-806b-81da-d32653ceb0d1" dir="ltr"><td id="XeMS" class="">視覺焦點</td><td id="MwPD" class="">操作按鈕與重要資訊</td></tr><tr id="420dff7a-c9eb-805d-bc85-e4ae88d110bd" dir="ltr"><td id="XeMS" class="">視覺一致性</td><td id="MwPD" class="">網站設計系統</td></tr></tbody></table><h3 id="420dff7a-c9eb-8011-b0e1-d1fd8b59796a" class="" dir="auto">平面設計與網頁設計的差異</h3><p id="420dff7a-c9eb-804e-b5d5-d7dcdaf0cf25" class="" dir="auto">平面設計：</p><ul id="420dff7a-c9eb-8078-b795-cc7b22f47fa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在有限空間內傳達訊息。</li></ul><ul id="420dff7a-c9eb-8019-9fc6-ee8d6b1f37ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">著重構圖、色彩、視覺焦點。</li></ul><ul id="420dff7a-c9eb-8085-94f9-f4c71c8fa0de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">觀眾通常以設計者安排的順序觀看。</li></ul><p id="420dff7a-c9eb-80b0-81ff-d1717a1d20c4" class="" dir="auto">網頁設計：</p><ul id="420dff7a-c9eb-80b8-bddf-c3b342c10f1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將資訊安排在不同區塊。</li></ul><ul id="420dff7a-c9eb-80af-90db-ef5d6e9457f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者可以自由瀏覽與操作。</li></ul><ul id="420dff7a-c9eb-80c1-a29a-d1444308dcdd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">必須考慮互動、導覽與不同裝置。</li></ul><p id="420dff7a-c9eb-8064-acbc-f7acd83c7ea3" class="" dir="auto"><strong>平面設計提供視覺表現能力，UI/UX 讓視覺表現成為可理解、可操作的使用體驗。</strong></p><hr id="420dff7a-c9eb-80b0-99e5-f8e025632383" dir="auto"/><h1 id="420dff7a-c9eb-8080-8053-fb86901937ea" class="" dir="auto">五、個人網站設計定位</h1><h2 id="420dff7a-c9eb-809e-a9dd-dea8816012e9" class="" dir="auto">1. 網站目標</h2><p id="420dff7a-c9eb-80e2-83c9-e958c5246b1a" class="" dir="auto">希望使用者瀏覽網站後，對我留下的印象是：</p><p id="420dff7a-c9eb-8007-bdc0-c2dfe7e57380" class="" dir="auto"><strong>具有個人風格與獨特審美的人。</strong></p><p id="420dff7a-c9eb-8039-82dd-daddfdf2a904" class="" dir="auto">網站不只是傳統履歷，而是一個能呈現個人性格、生活觀察、審美與創作的視覺檔案。</p><h2 id="420dff7a-c9eb-80a9-92db-c00ec4f354f7" class="" dir="auto">2. Art Direction</h2><h3 id="420dff7a-c9eb-808c-ba4d-f8ef9386fa79" class="" dir="auto">核心概念</h3><p id="420dff7a-c9eb-80a3-8e83-f1641ba4386d" class="" dir="auto">RAW / UNFILTERED</p><p id="420dff7a-c9eb-8043-ae0b-c2b2e98295fc" class="" dir="auto">A Personal Visual Archive</p><p id="420dff7a-c9eb-80ca-b137-ef210b7e89be" class="" dir="auto">中文概念：</p><p id="420dff7a-c9eb-809e-833a-ef0f793a4ca4" class="" dir="auto"><strong>生活的碎片，視覺的實驗。</strong></p><p id="420dff7a-c9eb-80c9-83d1-d57a2f7e1683" class="" dir="auto">設計理念：</p><p id="420dff7a-c9eb-80d6-8310-fc940458b495" class="" dir="auto">以不完美的真實感，建立有秩序的視覺衝突。</p><p id="420dff7a-c9eb-806b-8e6a-d9ddc5b3731a" class="" dir="auto">希望網站像一本私人檔案，收藏照片、創作、生活紀錄、文字與個人觀察。</p><h3 id="420dff7a-c9eb-80a4-9a48-fa32d7317943" class="" dir="auto">四個核心關鍵字</h3><table id="420dff7a-c9eb-8045-88ba-d566d8e41b66" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-80f3-a9d4-f2a768192e39" dir="ltr"><th id="YR|Z" class="simple-table-header-color simple-table-header">關鍵字</th><th id="r`?M" class="simple-table-header-color simple-table-header">視覺表現</th></tr></thead><tbody><tr id="420dff7a-c9eb-8082-af6c-f736dc7a66ec" dir="ltr"><td id="YR|Z" class="">Raw</td><td id="r`?M" class="">底片顆粒、自然光、真實痕跡</td></tr><tr id="420dff7a-c9eb-801f-85a4-e14ee7de6f1c" dir="ltr"><td id="YR|Z" class="">Bold</td><td id="r`?M" class="">大字體、強烈對比、大膽構圖</td></tr><tr id="420dff7a-c9eb-8086-97e8-d50428dcff15" dir="ltr"><td id="YR|Z" class="">Experimental</td><td id="r`?M" class="">拼貼、裁切、非對稱排列</td></tr><tr id="420dff7a-c9eb-8067-b321-c12d1309d74d" dir="ltr"><td id="YR|Z" class="">Personal</td><td id="r`?M" class="">私人照片、文字紀錄、個人創作</td></tr></tbody></table><h2 id="420dff7a-c9eb-80fb-ad26-f3d8a181a1a8" class="" dir="auto">3. 視覺風格方向</h2><p id="420dff7a-c9eb-8051-b6f2-cb3fa6e421b6" class="" dir="auto">採用 Experimental Editorial（實驗性編輯美學）。</p><p id="420dff7a-c9eb-8075-befd-c624e4e092d8" class="" dir="auto">融合：</p><ul id="420dff7a-c9eb-808d-ab69-cc5e5acfc220" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Editorial Design：雜誌編輯感。</li></ul><ul id="420dff7a-c9eb-80d8-9114-f904a9c4a84c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Analog Photography：底片攝影。</li></ul><ul id="420dff7a-c9eb-8044-8f4d-fac6f0347702" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Experimental Typography：實驗性字體。</li></ul><ul id="420dff7a-c9eb-80e7-afec-faf3dab3583a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Asymmetrical Layout：非對稱構圖。</li></ul><ul id="420dff7a-c9eb-804f-bf01-e0b76037bd69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Personal Archive：個人生活檔案。</li></ul><hr id="420dff7a-c9eb-8097-889d-f649f4693431" dir="auto"/><h1 id="420dff7a-c9eb-801e-b020-ef267e01e417" class="" dir="auto">六、個人網站視覺系統</h1><h2 id="420dff7a-c9eb-80f8-bc24-cf375c5254ba" class="" dir="auto">1. 色彩 Color System</h2><table id="420dff7a-c9eb-80ae-a223-cade94bec484" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-8038-b2a8-d174af33cbd8" dir="ltr"><th id="axTp" class="simple-table-header-color simple-table-header">色彩名稱</th><th id="BeWE" class="simple-table-header-color simple-table-header">色碼</th><th id="a`gz" class="simple-table-header-color simple-table-header">用途</th></tr></thead><tbody><tr id="420dff7a-c9eb-8040-af3f-d046d89ebb4e" dir="ltr"><td id="axTp" class="">Raw Paper</td><td id="BeWE" class="">#EDE8DE</td><td id="a`gz" class="">主要背景</td></tr><tr id="420dff7a-c9eb-80cc-bd81-fb17a4646b65" dir="ltr"><td id="axTp" class="">Deep Ink</td><td id="BeWE" class="">#20201F</td><td id="a`gz" class="">文字、深色區塊</td></tr><tr id="420dff7a-c9eb-80fd-b03f-d03d2841da85" dir="ltr"><td id="axTp" class="">Acid Lime</td><td id="BeWE" class="">#D6E83B</td><td id="a`gz" class="">強調色</td></tr><tr id="420dff7a-c9eb-8091-a88e-d1d26bcf747d" dir="ltr"><td id="axTp" class="">Film Grey</td><td id="BeWE" class="">#A5A8A2</td><td id="a`gz" class="">輔助色</td></tr></tbody></table><p id="420dff7a-c9eb-8083-a05a-c5e78563a88f" class="" dir="auto">建議色彩比例：</p><ul id="420dff7a-c9eb-80ad-9896-dc0407ced096" class="bulleted-list" dir="auto"><li style="list-style-type:disc">60% 米白色。</li></ul><ul id="420dff7a-c9eb-809f-aa0c-d1d8e42481ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">25% 黑色。</li></ul><ul id="420dff7a-c9eb-80fb-a60a-fd31b986da65" class="bulleted-list" dir="auto"><li style="list-style-type:disc">10% 照片原始色彩。</li></ul><ul id="420dff7a-c9eb-806d-bc75-ca2d8a6a9a4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">5% 螢光黃綠。</li></ul><p id="420dff7a-c9eb-80d5-a6ee-e3fc19d5bced" class="" dir="auto">設計概念：</p><p id="420dff7a-c9eb-8087-98ea-eb07e6d983e0" class="" dir="auto">利用復古、自然的照片色調，搭配具有當代感的螢光色，創造視覺衝突與辨識度。</p><p id="420dff7a-c9eb-804b-a1a8-f064bb87ff53" class="" dir="auto">螢光色主要用於標題、按鈕與重要細節，避免大量使用於內文。</p><h2 id="420dff7a-c9eb-80bc-9464-c2d6193cb0c8" class="" dir="auto">2. 字體 Typography</h2><table id="420dff7a-c9eb-800a-bc2e-e029bdae56fd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-80a7-a734-fc56b0588cfd" dir="ltr"><th id=":RPr" class="simple-table-header-color simple-table-header">字體角色</th><th id="vFPc" class="simple-table-header-color simple-table-header">建議字體</th><th id="`vOu" class="simple-table-header-color simple-table-header">使用位置</th></tr></thead><tbody><tr id="420dff7a-c9eb-80e5-8d0d-eb19d5440458" dir="ltr"><td id=":RPr" class="">Display Font</td><td id="vFPc" class="">Anton、Archivo Black、Space Grotesk</td><td id="`vOu" class="">超大標題</td></tr><tr id="420dff7a-c9eb-8087-b60c-e4cf21437314" dir="ltr"><td id=":RPr" class="">Editorial Font</td><td id="vFPc" class="">Bodoni Moda、Cormorant Garamond</td><td id="`vOu" class="">英文副標題</td></tr><tr id="420dff7a-c9eb-8019-903f-f6e6f3e51c7d" dir="ltr"><td id=":RPr" class="">Body Font</td><td id="vFPc" class="">Noto Sans TC、思源黑體</td><td id="`vOu" class="">中文內文</td></tr><tr id="420dff7a-c9eb-8054-bb15-ce815efbd2a2" dir="ltr"><td id=":RPr" class="">中文標題</td><td id="vFPc" class="">思源宋體或較有份量的黑體</td><td id="`vOu" class="">中文標題</td></tr></tbody></table><p id="420dff7a-c9eb-8077-926a-c23ce17acb00" class="" dir="auto">排版原則：</p><ul id="420dff7a-c9eb-8034-87f5-e25439bbdc44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">超大字體建立視覺焦點。</li></ul><ul id="420dff7a-c9eb-80b6-84af-c77330215d74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中英文混排增加節奏。</li></ul><ul id="420dff7a-c9eb-8026-98f1-d692f0e2b373" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用粗細、大小與字距建立層級。</li></ul><ul id="420dff7a-c9eb-8063-ac65-e3c8183be42b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">局部直排或旋轉可以增加實驗性，但不能影響閱讀。</li></ul><h2 id="420dff7a-c9eb-8086-a516-c6ccd81ff7a9" class="" dir="auto">3. 圖像 Image Direction</h2><p id="420dff7a-c9eb-80b7-9f69-cd948bf2c8e7" class="" dir="auto">照片方向：</p><p id="420dff7a-c9eb-80ef-8c38-dc37fa653268" class="" dir="auto">底片感、自然光、生活痕跡。</p><p id="420dff7a-c9eb-8099-a384-e216747d1363" class="" dir="auto">四種圖像類型：</p><h3 id="420dff7a-c9eb-8023-a6cd-d899dccb9137" class="" dir="auto">A. 個人肖像</h3><ul id="420dff7a-c9eb-8023-9e94-f5b22a058e14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">側臉、背影、局部特寫。</li></ul><ul id="420dff7a-c9eb-809a-9f32-e1b7693221be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然光。</li></ul><ul id="420dff7a-c9eb-807d-a9f3-d565d40d005d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動態模糊。</li></ul><ul id="420dff7a-c9eb-801c-b7b9-c6ff624ca67d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不一定要正面看鏡頭。</li></ul><h3 id="420dff7a-c9eb-80c8-8dfb-dc6918927eb0" class="" dir="auto">B. 生活紀錄</h3><ul id="420dff7a-c9eb-80d7-9822-ca77a0dfb696" class="bulleted-list" dir="auto"><li style="list-style-type:disc">街道、旅行、咖啡廳。</li></ul><ul id="420dff7a-c9eb-8016-8078-f0a17e0fb6a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日常物件。</li></ul><ul id="420dff7a-c9eb-8080-a642-e789dd2d0ee1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">光影與生活細節。</li></ul><h3 id="420dff7a-c9eb-8072-9605-d7a874a66395" class="" dir="auto">C. 細節與痕跡</h3><ul id="420dff7a-c9eb-80ac-9380-e5214dd3457d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手寫文字。</li></ul><ul id="420dff7a-c9eb-8030-a452-c70253a69fc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆記。</li></ul><ul id="420dff7a-c9eb-80c9-bdeb-c3245b7fb566" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙張紋理。</li></ul><ul id="420dff7a-c9eb-8040-9a95-f0371e95ab28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">底片邊框。</li></ul><ul id="420dff7a-c9eb-809d-ad44-f8f25b454acd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">掃描痕跡。</li></ul><h3 id="420dff7a-c9eb-80c0-82fa-e22430ec6c9e" class="" dir="auto">D. 實驗性視覺</h3><ul id="420dff7a-c9eb-8045-b535-f3ab35ae3204" class="bulleted-list" dir="auto"><li style="list-style-type:disc">局部裁切。</li></ul><ul id="420dff7a-c9eb-80bb-a5be-d07da12d35eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">照片重疊。</li></ul><ul id="420dff7a-c9eb-8025-9952-c6ee31d89c75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與圖片交錯。</li></ul><ul id="420dff7a-c9eb-8016-8b3e-ea81c3be98fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拼貼構成。</li></ul><p id="420dff7a-c9eb-8049-beea-f819d1d0f5b8" class="" dir="auto">圖像原則：</p><p id="420dff7a-c9eb-80de-99a9-e0ca2b0b3814" class="" dir="auto">不要每張照片都套用相同濾鏡。真正的底片感可以來自光線、顆粒、曝光、色偏與拍攝時機。</p><p id="420dff7a-c9eb-80cd-94a8-d485b0f5e886" class="" dir="auto">盡量使用自己的照片與創作素材，建立真正具有個人特色的視覺敘事。</p><h2 id="420dff7a-c9eb-801d-8086-dccb8d7fe0d2" class="" dir="auto">4. 版面 Layout</h2><p id="420dff7a-c9eb-807b-8cc6-ce490b903ced" class="" dir="auto">採用 Experimental Editorial Grid。</p><p id="420dff7a-c9eb-8055-8328-ed85c8911cbc" class="" dir="auto">四種主要技巧：</p><table id="420dff7a-c9eb-8057-ae24-eec38018c256" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-80a4-9f9d-c2fc0e6d6325" dir="ltr"><th id="U&gt;ja" class="simple-table-header-color simple-table-header">技巧</th><th id="rglA" class="simple-table-header-color simple-table-header">使用方式</th></tr></thead><tbody><tr id="420dff7a-c9eb-8018-9f55-eac271cdb186" dir="ltr"><td id="U&gt;ja" class="">Oversized Typography</td><td id="rglA" class="">超大文字作為畫面主視覺</td></tr><tr id="420dff7a-c9eb-80f4-a9b6-de465925d3cb" dir="ltr"><td id="U&gt;ja" class="">Asymmetrical Grid</td><td id="rglA" class="">圖片與文字不對稱排列</td></tr><tr id="420dff7a-c9eb-80e8-bb11-c4d65e3a462d" dir="ltr"><td id="U&gt;ja" class="">Overlapping</td><td id="rglA" class="">局部文字與圖片重疊</td></tr><tr id="420dff7a-c9eb-80aa-9a24-db42b30acd99" dir="ltr"><td id="U&gt;ja" class="">Cropping</td><td id="rglA" class="">大膽裁切照片</td></tr></tbody></table><p id="420dff7a-c9eb-803d-ab3e-c008db03e67b" class="" dir="auto">建議建立 12 欄網格系統，讓圖片可以跨越不同欄位，同時保留一致的間距與對齊規則。</p><p id="420dff7a-c9eb-80c5-9a9b-f5dfd0242e00" class="" dir="auto">核心原則：</p><p id="420dff7a-c9eb-8020-9297-c25282dec615" class="" dir="auto"><strong>非對稱不代表沒有秩序。</strong></p><hr id="420dff7a-c9eb-80e8-9509-fa5b8586a593" dir="auto"/><h1 id="420dff7a-c9eb-809d-9c38-f8ed1d02b0ff" class="" dir="auto">七、UI 介面設計</h1><h2 id="420dff7a-c9eb-809c-b852-fb45f1ca32cd" class="" dir="auto">1. Navigation 導覽列</h2><p id="420dff7a-c9eb-80e5-9858-d2dd028368a7" class="" dir="auto">建議：</p><ul id="420dff7a-c9eb-800c-a12b-f655afd39a0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側放置個人姓名或 Logo。</li></ul><ul id="420dff7a-c9eb-8028-b867-e1fc0b394e37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">右側放置 About、Works、Contact。</li></ul><ul id="420dff7a-c9eb-8050-a8c8-d09998f3a284" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用簡單的文字連結。</li></ul><ul id="420dff7a-c9eb-80d6-b388-ecbc8d91db7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hover 時出現強調色或底線。</li></ul><h2 id="420dff7a-c9eb-803b-9713-cfb4265677d8" class="" dir="auto">2. Button 按鈕</h2><p id="420dff7a-c9eb-8043-abca-d6f60f201a7b" class="" dir="auto">按鈕設計：</p><ul id="420dff7a-c9eb-80a9-820e-c04f000bceba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清楚的文字。</li></ul><ul id="420dff7a-c9eb-8071-a3e2-fab89587086e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配箭頭或簡單符號。</li></ul><ul id="420dff7a-c9eb-80da-ba7a-e46d4bc22494" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用強調色。</li></ul><ul id="420dff7a-c9eb-8009-94d1-d7060bdad2b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hover 時可以顏色反轉或箭頭移動。</li></ul><h2 id="420dff7a-c9eb-80eb-9c2f-f0fbcb9c6d55" class="" dir="auto">3. Motion 動態效果</h2><table id="420dff7a-c9eb-8045-bab7-ca0142236253" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="420dff7a-c9eb-8058-9e63-f6d4cc4f274a" dir="ltr"><th id="h^O^" class="simple-table-header-color simple-table-header">效果</th><th id="|_&gt;j" class="simple-table-header-color simple-table-header">用途</th></tr></thead><tbody><tr id="420dff7a-c9eb-80f1-a8a2-d479d550cbf5" dir="ltr"><td id="h^O^" class="">Fade In</td><td id="|_&gt;j" class="">頁面文字淡入</td></tr><tr id="420dff7a-c9eb-80cb-81dc-e53d696cc1d5" dir="ltr"><td id="h^O^" class="">Image Reveal</td><td id="|_&gt;j" class="">圖片逐漸展開</td></tr><tr id="420dff7a-c9eb-80e0-93c5-e424ca192894" dir="ltr"><td id="h^O^" class="">Hover Scale</td><td id="|_&gt;j" class="">滑鼠移入時圖片微幅放大</td></tr><tr id="420dff7a-c9eb-80d3-9b0d-c1f692acdb77" dir="ltr"><td id="h^O^" class="">Scroll Animation</td><td id="|_&gt;j" class="">捲動時區塊依序出現</td></tr></tbody></table><p id="420dff7a-c9eb-8090-84d0-e64a49d5b0db" class="" dir="auto">動態原則：</p><ul id="420dff7a-c9eb-8073-bb4b-ff6c65def180" class="bulleted-list" dir="auto"><li style="list-style-type:disc">少量使用。</li></ul><ul id="420dff7a-c9eb-8021-88bc-f6f4d52f447b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動畫應有目的。</li></ul><ul id="420dff7a-c9eb-80a3-8ee8-fd60326d9471" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不應干擾閱讀。</li></ul><ul id="420dff7a-c9eb-803f-a5b3-e91c924d190e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供減少動態效果的方式。</li></ul><hr id="420dff7a-c9eb-800f-99e5-e09c295361f0" dir="auto"/><h1 id="420dff7a-c9eb-8058-9584-c2293fd0f348" class="" dir="auto">八、UX 使用者體驗設計</h1><h2 id="420dff7a-c9eb-8097-9e7d-de1b13a60b13" class="" dir="auto">四個核心原則</h2><h3 id="420dff7a-c9eb-804e-8161-c60dca3466d6" class="" dir="auto">1. 視覺可以大膽，資訊必須清楚</h3><p id="420dff7a-c9eb-80e8-bb00-f643a3bfb940" class="" dir="auto">超大標題、拼貼與不對稱構圖可以使用，但重要資訊必須容易辨識。</p><h3 id="420dff7a-c9eb-80b0-b265-fe390afa65f4" class="" dir="auto">2. 讓使用者知道目前在哪裡</h3><p id="420dff7a-c9eb-80f1-99fa-f2054eb01e38" class="" dir="auto">導覽列、頁面標示與回到作品總覽的方式都應清楚。</p><h3 id="420dff7a-c9eb-80aa-9824-e7805c8bfc7b" class="" dir="auto">3. 不要讓所有內容都變成裝飾</h3><p id="420dff7a-c9eb-80f4-a2d2-db09273a45e8" class="" dir="auto">照片可以具有藝術性，但作品仍然需要清楚的名稱、背景與創作說明。</p><h3 id="420dff7a-c9eb-8065-a9e0-d470fdb0a3f1" class="" dir="auto">4. 不同裝置都要維持良好體驗</h3><p id="420dff7a-c9eb-805d-86b2-c8b366b5b6ad" class="" dir="auto">電腦版與手機版不能只做單純縮小。</p><p id="420dff7a-c9eb-804b-9118-fae78b6371cb" class="" dir="auto">手機版應注意：</p><ul id="420dff7a-c9eb-804f-8276-f158261cd06e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題自動縮放。</li></ul><ul id="420dff7a-c9eb-80d3-a8f8-f0675bfe9cea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左右排列改為上下排列。</li></ul><ul id="420dff7a-c9eb-8091-ae2c-eb3a5d0da412" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免重疊文字遮住重要資訊。</li></ul><ul id="420dff7a-c9eb-80b9-a1d6-cd54bbd4a387" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽選單適應手機操作。</li></ul><ul id="420dff7a-c9eb-8009-95e6-ceae8fdd8728" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕保留足夠點擊空間。</li></ul><h2 id="420dff7a-c9eb-80ce-bcc2-d565e8a8e201" class="" dir="auto">設計原則</h2><p id="420dff7a-c9eb-808c-8625-c211bdeec9ad" class="" dir="auto"><strong>70% 有秩序的設計，30% 有個性的實驗。</strong></p><p id="420dff7a-c9eb-8099-96e6-fed4d9616e14" class="" dir="auto">讓大部分版面負責資訊傳達，少部分視覺元素負責創造驚喜。</p><hr id="420dff7a-c9eb-80dc-85a5-fbf0c48a554a" dir="auto"/><h1 id="420dff7a-c9eb-80e2-b3b1-f11dd7431d83" class="" dir="auto">九、個人網站架構</h1><p id="420dff7a-c9eb-8081-8274-ef09fb053942" class="" dir="auto">建議分成五個主要區塊。</p><h2 id="420dff7a-c9eb-8090-a838-fddec2eaba44" class="" dir="auto">01 / HOME</h2><p id="420dff7a-c9eb-8079-b0f7-d12e952d23e1" class="" dir="auto">首頁、第一印象。</p><p id="420dff7a-c9eb-8090-852a-e43c637a7ff8" class="" dir="auto">內容：</p><ul id="420dff7a-c9eb-8074-9233-fcea45bf5b0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人姓名。</li></ul><ul id="420dff7a-c9eb-8057-a5e9-e17ac0e97b5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人照片。</li></ul><ul id="420dff7a-c9eb-806f-902a-c5f76cb55b1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一句代表自己的文字。</li></ul><ul id="420dff7a-c9eb-804f-aecd-f32dc7780a24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站導覽。</li></ul><h2 id="420dff7a-c9eb-8061-b7e9-ff34d1247535" class="" dir="auto">02 / ABOUT ME</h2><p id="420dff7a-c9eb-80c4-8c2f-d007a7ad2254" class="" dir="auto">自我介紹。</p><p id="420dff7a-c9eb-8099-803c-cd1446aee13c" class="" dir="auto">內容：</p><ul id="420dff7a-c9eb-801c-8486-c45a5734df62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人特質。</li></ul><ul id="420dff7a-c9eb-8073-8bf1-edda3116c562" class="bulleted-list" dir="auto"><li style="list-style-type:disc">興趣。</li></ul><ul id="420dff7a-c9eb-8018-9ec1-ed0a2191e7f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對設計、美感與生活的觀察。</li></ul><h2 id="420dff7a-c9eb-80c0-bfdd-e145fb67a9ec" class="" dir="auto">03 / MY JOURNEY</h2><p id="420dff7a-c9eb-8059-9b12-e194c1cd9242" class="" dir="auto">個人經歷。</p><p id="420dff7a-c9eb-801a-a163-ff33b7a67621" class="" dir="auto">內容：</p><ul id="420dff7a-c9eb-8024-9983-e1d70161d13f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學習經歷。</li></ul><ul id="420dff7a-c9eb-809e-8845-cdeb8a901c57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">語言學習。</li></ul><ul id="420dff7a-c9eb-80bb-9f91-f10c07f49c00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動與值得記錄的經驗。</li></ul><h2 id="420dff7a-c9eb-8068-921f-ea16da8cc794" class="" dir="auto">04 / MY WORKS</h2><p id="420dff7a-c9eb-8063-879f-fbed7d4b687f" class="" dir="auto">作品集。</p><p id="420dff7a-c9eb-809c-bcd3-c39c292623ab" class="" dir="auto">內容：</p><ul id="420dff7a-c9eb-80e4-ab1e-c8d1a31b8dbb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平面設計。</li></ul><ul id="420dff7a-c9eb-8022-a219-f65879d03a14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺創作。</li></ul><ul id="420dff7a-c9eb-8089-9f44-ce814084c7bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他個人作品。</li></ul><p id="420dff7a-c9eb-800a-9f16-ddef6af73361" class="" dir="auto">每件作品可以點擊進入詳細介紹。</p><h2 id="420dff7a-c9eb-80bf-ac0e-c3c1cc011113" class="" dir="auto">05 / CONTACT</h2><p id="420dff7a-c9eb-8081-9b19-e968e678af2c" class="" dir="auto">聯絡方式。</p><p id="420dff7a-c9eb-801a-a7f9-cc34b10f0898" class="" dir="auto">內容：</p><ul id="420dff7a-c9eb-80b2-8d9e-c7d749610dd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Instagram。</li></ul><ul id="420dff7a-c9eb-8011-aa91-f13d2da73bf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Email。</li></ul><ul id="420dff7a-c9eb-801a-b3ee-f6ad727ff860" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他社群連結。</li></ul><h3 id="420dff7a-c9eb-80b1-9864-dac555eaf78c" class="" dir="auto">資訊瀏覽順序</h3><p id="420dff7a-c9eb-801f-90ea-cea83bb5a60b" class="" dir="auto">第一印象 → 認識個性 → 了解經歷 → 欣賞作品 → 聯絡。</p><hr id="420dff7a-c9eb-805d-8340-da422b70e0a6" dir="auto"/><h1 id="420dff7a-c9eb-805b-b0e4-f3649503f0cf" class="" dir="auto">十、首頁設計 Homepage Concept</h1><h2 id="420dff7a-c9eb-80f3-ae36-ed976ffd8e93" class="" dir="auto">首頁核心概念</h2><p id="420dff7a-c9eb-80a2-a666-e097115192c5" class="" dir="auto">打造具有強烈視覺衝擊的開場，而不是一般的「照片＋姓名＋自我介紹」。</p><h3 id="420dff7a-c9eb-80b9-ad20-e5ad30da3e0d" class="" dir="auto">01 / Header</h3><ul id="420dff7a-c9eb-80c2-9a4c-e6fe6af0bfc0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人姓名或 Logo。</li></ul><ul id="420dff7a-c9eb-80b6-b7ef-df7da99c36f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">About。</li></ul><ul id="420dff7a-c9eb-80f9-b07e-c569275fffca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Works。</li></ul><ul id="420dff7a-c9eb-80d8-8e66-e8bc1be9067b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contact。</li></ul><h3 id="420dff7a-c9eb-80f8-949b-d3dc895a4be1" class="" dir="auto">02 / Hero Section</h3><p id="420dff7a-c9eb-8012-b311-da77b6f36ef2" class="" dir="auto">主要視覺：</p><ul id="420dff7a-c9eb-8069-bb3d-c4c488d209ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">超大文字。</li></ul><ul id="420dff7a-c9eb-80a8-8713-d39e6d4f38cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人底片照片。</li></ul><ul id="420dff7a-c9eb-80b8-ba7b-c4f28b820b92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">螢光色強調。</li></ul><ul id="420dff7a-c9eb-80dd-86f2-f1ae1fb45ec0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一句代表自己的文字。</li></ul><ul id="420dff7a-c9eb-8075-9ab5-ddf3f3a62acd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">向下瀏覽提示。</li></ul><p id="420dff7a-c9eb-8054-b609-e05d11d1de08" class="" dir="auto">建議主標題：</p><p id="420dff7a-c9eb-80d1-a7e5-d0484b7bae79" class="" dir="auto"><strong>MADE OF MANY THINGS.</strong></p><p id="420dff7a-c9eb-8030-aec1-e4acbf9817d2" class="" dir="auto">中文概念：</p><p id="420dff7a-c9eb-80b2-b952-e963c88d87be" class="" dir="auto">我由許多不同的事物組成。</p><p id="420dff7a-c9eb-8064-bcce-eb4a186c54db" class="" dir="auto">這個概念可以延伸到生活、興趣、經歷、觀察與創作。</p><p id="420dff7a-c9eb-8014-a088-eb900f7cfd86" class="" dir="auto">其他文案選擇：</p><ul id="420dff7a-c9eb-80b6-96e2-c1a990cb2ac0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">THIS IS ME.</li></ul><ul id="420dff7a-c9eb-8052-b05e-f814b4b2b2a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">COLLECTING MOMENTS.</li></ul><ul id="420dff7a-c9eb-80c8-ab78-e4be0a4ada22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NEVER JUST ONE WAY.</li></ul><h3 id="420dff7a-c9eb-801a-8af6-d67272c04596" class="" dir="auto">03 / About Preview</h3><ul id="420dff7a-c9eb-805e-8a6b-e6e31f3347fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡短自我介紹。</li></ul><ul id="420dff7a-c9eb-8060-b064-c02fece3e1b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人特質。</li></ul><ul id="420dff7a-c9eb-80ae-b151-c3f5c1528a0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人創作理念。</li></ul><ul id="420dff7a-c9eb-802c-ab8c-e5ccd9de03d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">More About Me 連結。</li></ul><h3 id="420dff7a-c9eb-80e9-a2ed-d88ccb839e38" class="" dir="auto">04 / Selected Works</h3><ul id="420dff7a-c9eb-8041-b294-fe65e68e698a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品縮圖。</li></ul><ul id="420dff7a-c9eb-8089-9e6f-e618a5c11753" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品名稱。</li></ul><ul id="420dff7a-c9eb-8021-b431-c0a3c20b932a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品分類。</li></ul><ul id="420dff7a-c9eb-80b2-a886-e888aad8a8ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">點擊進入詳細介紹。</li></ul><hr id="420dff7a-c9eb-801d-ab99-f3bbab6477b6" dir="auto"/><h1 id="420dff7a-c9eb-8082-b02a-f45f09362583" class="" dir="auto">十一、AI 討論後的學習心得</h1><p id="420dff7a-c9eb-805c-b55b-cb0ef4c895c2" class="" dir="auto">這次透過與 AI 討論 UI/UX，我了解到網頁設計不只是讓畫面變得好看，更需要思考使用者如何接收資訊、理解內容與操作網站。</p><p id="420dff7a-c9eb-8042-aeab-c8b76e123652" class="" dir="auto">過去進行平面設計時，通常比較關注構圖、色彩、字體與視覺焦點；但網頁設計除了視覺表現，還需要考慮資訊架構、互動方式、導覽流程與不同裝置的使用體驗。</p><p id="420dff7a-c9eb-8069-bc45-d40590bac362" class="" dir="auto">在規劃個人介紹網站時，我希望網站能呈現具有個人風格與獨特審美的形象，因此選擇以底片攝影、自然光、生活痕跡、大膽構圖及特殊強調色作為主要視覺方向。</p><p id="420dff7a-c9eb-80ea-b9ed-ee30afdd4fb4" class="" dir="auto">我希望透過實驗性編輯排版、非對稱構圖及個人影像，讓網站本身也成為一件具有個人特色的視覺作品。</p><p id="420dff7a-c9eb-80b8-9313-cdc276243b6c" class="" dir="auto">然而，具有設計感不代表可以犧牲使用便利性。即使使用大膽的字體、拼貼與不規則版面，仍然需要維持清楚的資訊層級、易讀性與操作邏輯。</p><p id="420dff7a-c9eb-80d3-a0eb-e7d122d11b5c" class="" dir="auto"><strong>最終的設計理念：設計不只是讓資訊變得好看，而是讓資訊更容易被看見、理解與使用。</strong></p><hr id="420dff7a-c9eb-8070-a367-ccef6fb480dd" dir="auto"/><h1 id="420dff7a-c9eb-8011-b8d6-ca74b277b366" class="" dir="auto">十二、圖卡</h1><figure id="420dff7a-c9eb-80c8-9fb3-e5b13be6fc01" class="image" data-notion-image="%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%8C%87%E5%8D%97%E6%9D%BF.png" dir="ltr"><a href="%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%8C%87%E5%8D%97%E6%9D%BF.png"><img style="width:703.984375px" src="%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%8C%87%E5%8D%97%E6%9D%BF.png"/></a></figure><hr id="420dff7a-c9eb-8073-a14e-d4087e355100" dir="auto"/><h1 id="420dff7a-c9eb-8064-8bf3-fa0d4b243ac4" class="" dir="auto">十三、對話連結</h1><p id="420dff7a-c9eb-80c5-a8ef-dc65f7d50645" class="" dir="auto"><a href="https://chatgpt.com/share/6b027aa3-b7bc-83ec-a936-f68a1b66bb60">https://chatgpt.com/share/6b027aa3-b7bc-83ec-a936-f68a1b66bb60</a></p><hr id="420dff7a-c9eb-80c5-a137-c5d63f8fcb92" dir="auto"/><h1 id="420dff7a-c9eb-80eb-9b47-f7b61a54ed32" class="" dir="auto">十四、GitHub連結</h1><p id="420dff7a-c9eb-80ee-958a-fedfa3a9827b" class="" dir="auto"><a href="https://chanhohua-oss.github.io/personal-portfolio-2/">https://chanhohua-oss.github.io/personal-portfolio-2/</a></p><hr id="420dff7a-c9eb-80bc-b19c-e5f7394f4e0d" dir="auto"/><h1 id="420dff7a-c9eb-80a2-92d1-c178673892bc" class="" dir="auto">十五、名片</h1><p id="420dff7a-c9eb-8077-bbc7-db2bb5741ccb" class="" dir="auto">正面：</p><figure id="420dff7a-c9eb-8040-84ad-cbfbf2d1c497" class="image" data-notion-image="%E5%90%8D%E7%89%87%E6%AD%A3%E9%9D%A2.png" dir="ltr"><a href="%E5%90%8D%E7%89%87%E6%AD%A3%E9%9D%A2.png"><img style="width:720px" src="%E5%90%8D%E7%89%87%E6%AD%A3%E9%9D%A2.png"/></a></figure><p id="420dff7a-c9eb-803e-ba29-f20a16522f09" class="" dir="auto">背面：</p><figure id="420dff7a-c9eb-8012-a892-cfd10b312529" class="image" data-notion-image="%E5%90%8D%E7%89%87%E8%83%8C%E9%9D%A2.png" dir="ltr"><a href="%E5%90%8D%E7%89%87%E8%83%8C%E9%9D%A2.png"><img style="width:704px" src="%E5%90%8D%E7%89%87%E8%83%8C%E9%9D%A2.png"/></a></figure><p id="420dff7a-c9eb-80d6-8af4-e0651d710951" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
